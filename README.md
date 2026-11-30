@@ -10,27 +10,40 @@ Moki & Julio · 2026 · version 1.0.1
 
 ## In plain words
 
-Cao, Friedrich, Girard, Loizeau and Singh (arXiv:2606.10004, "Wave packets from the spectrum") ask:
-can you build a lattice of qubits, the basic units of quantum information, out of nothing but a random list of energies?
-Their method works step by step. At each step it splits off the one qubit that interacts least with everything else,
-using a grid search over the qubit's energy followed by local optimisation. They published their code as a notebook.
+**The big question.** Can you build a lattice of qubits, the basic units of quantum information, out of nothing but a
+random list of energies? Cao, Friedrich, Girard, Loizeau and Singh (arXiv:2606.10004)
+showed a way: at each step, split off the one qubit that interacts least with everything else, using a grid of trial
+energies and then fine-tuning. We asked one narrow question: how close does that search get to the best split
+under its own rule?
 
-We asked a narrow question about one part of that work: how close does the search get to the best split under its own
-selection rule? To answer it we wrote a solver that finds the best split for the kind of qubit their code builds and
-returns a **mathematical certificate** that nothing better exists in that search, so nobody has to trust our code. A
-second solver, written separately, agrees with it. Then we ran the authors' notebook, unchanged, on the exact random
-matrix behind their paper (10.7 hours, all ten splits).
+**The picture.** A school dance. With the qubit's energy fixed, a split pairs up the energy levels like students paired
+by a fixed height gap: in each couple the lower level goes to one of the qubit's two states and the upper to the other,
+and the score measures how far the gaps stray from that fixed gap. Sixteen students can already be paired 2,027,025
+ways, so instead of trying them all we prove which pairing is best. The key fact is Edmonds' (1965): any group with an
+odd number of students must send at least one of them outside the group for a partner. Facts like that add up to a
+guaranteed lower limit on the score, a **certificate**; when our pairing reaches it, nothing better exists. **Where the
+picture breaks.** The students are energy levels, and the gap, the qubit's energy, must be chosen too, so we search over
+it with the same certified care.
 
-![Picture icon](brand/icon-picture.svg) **The idea in one picture.** Hiking in fog. A local search climbs to the best point it can see from where
-it starts, which may not be the best point of the whole range. **Where the picture breaks.** Their search does look widely
-first (a grid of 5,000 trial energies), and the "range" here is a set of pairings of energy levels, not a landscape.
+**The surprise.** At the first split, the best gaps (qubit energies) sit within 1 % of 2π divided by the zeros of the Bessel function J1 (8 random spectra plus theirs), numbers that also
+describe how a round drumhead can ripple. The Bessel function enters because a large random list of energies piles up in a semicircle shape, and a semicircle, broken into waves, gives that function (Cao et al., Eqs. 41-43). The location is Cao et al.'s own:
+their paper derives it heuristically and checks it numerically. Our certified optima confirm it; nobody has proved it.
 
-What we found: their first qubit scores about twice as badly as the certified best (+101 %), sitting on a different
-candidate peak, and the next three are 2 to 3.4 times worse. On the six smaller splits their search finds the certified
-best. Their headline holds up: the leftover interaction is 2.88 % with their notebook and 2.90 % with the exact per-step
-optimum. Their search is a local method that they describe as preferring "certain minima"; **they never claimed a global
-optimum**. Our findings concern how far that search is from the optimum of their own criterion, not their physical
-conclusions, and we did not test their wave-packet, geometry or Pauli-field results.
+**What was missing.** Their search is a local method that they describe as preferring "certain minima"; **they never
+claimed a global optimum**, and a local search cannot tell you how far it is from the best.
+
+**Where we are.** We ran their notebook, unchanged, on the exact random matrix behind their paper (10.7 hours,
+all ten splits). Their first split scores about twice the certified best (+101 %), on a different peak of good qubit energies;
+the next three are 2 to 3.4 times worse; the six smaller ones find the best. Their headline holds: the leftover
+interaction is 2.88 % with their notebook and 2.90 % with the exact optimum at each step. A second solver, written
+separately, agrees with ours. AI-assisted, not peer reviewed; their wave-packet, geometry and Pauli-field results were not tested;
+full limits below.
+
+**Why it matters.** A certificate turns "our search found this" into "nothing better exists", so a fast search can be
+measured against the true best on the same input.
+
+**If you want to build on this.** Get the certified best split of your own list of energies: the short script under
+"Reproduce and reuse" prints `256 0.082802 0.278845` in about half a minute; then swap in any even-length list.
 
 ![Bar chart: for each of ten splits, the published search's ratio divided by the certified optimum; 2.01, 3.37, 2.48 and 2.15 for the four largest, 1.00 for the rest](figures/gap_per_split.svg)
 
