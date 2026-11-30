@@ -6,7 +6,7 @@
 
 Moki & Julio · 2026 · version 1.0.1
 
-**Read** [NOTE.md](NOTE.md) · **Re-run** `python ../theory/d8_verify_note.py` (from `probe/`) · **Environment** [ENV.txt](ENV.txt)
+**Read** [NOTE.md](NOTE.md) · **PDF** [paper.pdf](paper.pdf) · **Re-run** `python ../theory/d8_verify_note.py` (from `probe/`) · **Environment** [ENV.txt](ENV.txt)
 
 ## In plain words
 
