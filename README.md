@@ -10,40 +10,19 @@ Moki & Julio · 2026 · version 1.0.1
 
 ## In plain words
 
-**The big question.** Can you build a lattice of qubits, the basic units of quantum information, out of nothing but a
-random list of energies? Cao, Friedrich, Girard, Loizeau and Singh (arXiv:2606.10004)
-showed a way: at each step, split off the one qubit that interacts least with everything else, using a grid of trial
-energies and then fine-tuning. We asked one narrow question: how close does that search get to the best split
-under its own rule?
+**The big question.** Can you build a lattice of qubits, the basic units of quantum information, out of nothing but a random list of energies? Cao, Friedrich, Girard, Loizeau and Singh (arXiv:2606.10004) showed a way: at each step, a fast search splits off the qubit that interacts least with everything else. We asked: how close does that search get to the best split under its own rule?
 
-**The picture.** A school dance. With the qubit's energy fixed, a split pairs up the energy levels like students paired
-by a fixed height gap: in each couple the lower level goes to one of the qubit's two states and the upper to the other,
-and the score measures how far the gaps stray from that fixed gap. Sixteen students can already be paired 2,027,025
-ways, so instead of trying them all we prove which pairing is best. The key fact is Edmonds' (1965): any group with an
-odd number of students must send at least one of them outside the group for a partner. Facts like that add up to a
-guaranteed lower limit on the score, a **certificate**; when our pairing reaches it, nothing better exists. **Where the
-picture breaks.** The students are energy levels, and the gap, the qubit's energy, must be chosen too, so we search over
-it with the same certified care.
+**The picture.** A school dance. With the qubit's energy fixed, a split pairs up the energy levels like students paired by a fixed height gap, and the score measures how far the gaps stray from that gap. There are far too many pairings to try, so we prove which is best. The key fact is Edmonds' (1965): any group with an odd number of students must send someone outside the group for a partner. Facts like that add up to a guaranteed floor under the score, a **certificate**; when our pairing reaches it, nothing better exists. **Where the picture breaks.** The students are energy levels, and the gap itself must be chosen too, with the same certified care.
 
-**The surprise.** At the first split, the best gaps (qubit energies) sit within 1 % of 2π divided by the zeros of the Bessel function J1 (8 random spectra plus theirs), numbers that also
-describe how a round drumhead can ripple. The Bessel function enters because a large random list of energies piles up in a semicircle shape, and a semicircle, broken into waves, gives that function (Cao et al., Eqs. 41-43). The location is Cao et al.'s own:
-their paper derives it heuristically and checks it numerically. Our certified optima confirm it; nobody has proved it.
+**The surprise.** At the first split, the best gaps sit within 1 % of values set by the zeros of a Bessel function, numbers that also describe how a round drumhead ripples. The reason: a large random list of energies piles up in a semicircle, and a semicircle, broken into waves, gives that function. Location and reason are Cao et al.'s (Eqs. 41-43 and 47), derived heuristically; our certified optima confirm the location, and nobody has proved it.
 
-**What was missing.** Their search is a local method that they describe as preferring "certain minima"; **they never
-claimed a global optimum**, and a local search cannot tell you how far it is from the best.
+**What was missing.** Their search is a local method; **they never claimed a global optimum**, and a local search cannot tell how far it is from the best.
 
-**Where we are.** We ran their notebook, unchanged, on the exact random matrix behind their paper (10.7 hours,
-all ten splits). Their first split scores about twice the certified best (+101 %), on a different peak of good qubit energies;
-the next three are 2 to 3.4 times worse; the six smaller ones find the best. Their headline holds: the leftover
-interaction is 2.88 % with their notebook and 2.90 % with the exact optimum at each step. A second solver, written
-separately, agrees with ours. AI-assisted, not peer reviewed; their wave-packet, geometry and Pauli-field results were not tested;
-full limits below.
+**Where we are.** On the matrix behind their paper, their unchanged notebook scores about twice the certified best on the first split, 2 to 3.4 times on the next three, and finds the best on the six smaller ones. Their headline result holds either way. AI-assisted, not peer reviewed; we measured their search, not their physics; full limits below.
 
-**Why it matters.** A certificate turns "our search found this" into "nothing better exists", so a fast search can be
-measured against the true best on the same input.
+**Why it matters.** A certificate turns "our search found this" into "nothing better exists".
 
-**If you want to build on this.** Get the certified best split of your own list of energies: the short script under
-"Reproduce and reuse" prints `256 0.082802 0.278845` in about half a minute; then swap in any even-length list.
+**If you want to build on this.** The short script under "Reproduce and reuse" finds the certified best split of the 256-level spectrum their notebook peeled at step 4 in about half a minute; swap in your own even-length list.
 
 ![Bar chart: for each of ten splits, the published search's ratio divided by the certified optimum; 2.01, 3.37, 2.48 and 2.15 for the four largest, 1.00 for the rest](figures/gap_per_split.svg)
 
@@ -60,7 +39,7 @@ measured against the true best on the same input.
 - **Certification.** LP-dual certificate over Edmonds' matching polytope (odd-set inequalities, full pricing, certified
   bound); branch-and-bound over delta for the hull vertices; Dinkelbach for the optimum. Validated against an exact
   blossom solver and against an independent integer-arithmetic implementation written blind from the specification.
-- **Their notebook on their matrix** (randH_complex(2^11, seed = 3), commit 4e354a71, unmodified): first split 0.012477
+- **Their notebook on their matrix** (randH_complex(2^11, seed = 3), commit 4e354a71, unmodified; 10.7 hours, all ten splits): first split 0.012477
   against 0.0062026 (+101 %), E_q 0.6179 against 0.3196, 18 % above the certified best on its own peak. d = 1024, 512
   and 256: +237 %, +148 %, +115 %; at 1024 and 512 their split sits on the certified peak (E_q within 1 %). d = 128 to 4:
   within 0.01 %.
@@ -78,7 +57,7 @@ Full technical record: [TECHNICAL.md](TECHNICAL.md).
 
 ## What we do not claim
 
-- They never claimed a global optimum. We measured how far their search is from the optimum of their own selection rule,
+- They never claimed a global optimum; they describe their search as a local method preferring "certain minima". We measured how far their search is from the optimum of their own selection rule,
   for the kind of qubit their code builds; we did not judge their physical conclusions.
 - Their wave-packet, MDS-geometry and Pauli-field results were not tested.
 - The exact per-step optimum does not consistently lower the final leftover interaction; their Sec. 4 already separates
