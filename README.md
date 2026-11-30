@@ -194,9 +194,11 @@ Questions this note leaves open, with pointers to the files that help someone st
   spectrum handed to the next step, and the per-level results in `theory/results/d8/nbrun/`. *Ceiling:* a certified best
   decomposition of one spectrum into qubits under a whole-stack score, to compare with the step-by-step answer.
 - **Why the best qubit energies sit at Bessel zeros.** Every certified first-split optimum we computed (8 spectra plus the
-  authors' matrix) lies within 1 % of 2 pi / x_i, where x_i are the zeros of the Bessel function J1, as a pole condition in
-  the authors' own paper suggests. We measured this; we did not prove it, and we did not work out which peak wins for a given
-  size. *Status:* UNTESTED observation from this work (measured, not proved). *Start here:* the per-peak certified table
+  authors' matrix) lies within 1 % of 2 pi / x_i, where x_i are the zeros of the Bessel function J1. The location is the
+  authors' own: their pole-cancellation argument derives it heuristically and checks it numerically (Section 3, Eqs. 43
+  and 47); our certified optima confirm it. Nobody has proved it, and which peak wins for a given size is not known.
+  *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1, Section 3: location derived heuristically there; a
+  proof, the peak-selection rule and the scaling with size are open). *Start here:* the per-peak certified table
   `theory/results/d9/npy_seed3_d2048.json` and `theory/d9_spikes.py`, and Section 3.4 of [NOTE.md](NOTE.md). *Ceiling:* a
   proof of where the best single qubit sits in a large random spectrum, and how its quality changes with size.
 - **How many nearly independent qubits can one spectrum give.** Loizeau and Sels ask "Is it possible to partition a system

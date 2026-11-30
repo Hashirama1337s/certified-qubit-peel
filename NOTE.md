@@ -92,7 +92,8 @@ internal notes are not part of this release.
   2026 (Sec. 4). *Ceiling:* a certified optimum of a whole-peel criterion for one spectrum.
 - **The Bessel peaks.** Section 3.4: all certified first-split optima lie within 1% of E_q = 2 pi/x_i (x_i zeros of J1),
   the first-pole condition of their Eq. (43). A proof, the rule that selects the winning peak at a given d, and the scaling
-  of the optimum with d are not attempted here. *Status:* UNTESTED observation from this work (measured, not proved).
+  of the optimum with d are not attempted here. *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1,
+  Section 3, where the location is derived heuristically and checked numerically; our certified optima confirm it).
   *Ceiling:* an analytic account of the best single-qubit split of a large random spectrum.
 - **How far the peel goes.** Loizeau and Sels (arXiv:2409.01391v2, Sec. 5) ask "Is it possible to partition a system
   forever?" and argue that a non-Gaussian density of states gives a finite number of elementary subsystems. Iterating the
