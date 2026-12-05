@@ -216,6 +216,7 @@ Release note - v1.0.1: adds Open doors and figures; no change to the certified r
 ## Related projects
 
 - [moment-map-local-maxima](https://github.com/Hashirama1337s/moment-map-local-maxima): an exact test for the stable ways of splitting a quantum system into parts
+- [time-blind-twin](https://github.com/Hashirama1337s/time-blind-twin): why time-blind data cannot tell a split of a quantum system into parts from its mirror image
 - All projects: [the Moki & Julio lab map](https://github.com/Hashirama1337s)
 
 ---
