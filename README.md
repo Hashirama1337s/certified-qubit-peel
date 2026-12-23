@@ -12,6 +12,25 @@ Moki & Julio · 2026 · version 1.0.1
 
 ## In plain words
 
+**The question.** Can you build a set of qubits out of nothing but a random list of energies? Cao, Friedrich, Girard, Loizeau and Singh showed a way: at each step, a fast search splits off the qubit that interacts least with everything else. How close does that search get to the best possible split?
+
+**The analogy.** Picture a school dance where students must pair up at a fixed height difference, and the score measures how far off the pairs are. There are far too many pairings to try. But any group with an odd number of students must send someone outside for a partner, and facts like that add up to a floor no pairing can beat.
+
+**The surprise.** At the first split, the best energy gaps sit within 1 percent of values that also describe how a round drumhead ripples. The original authors predicted this with a convincing argument, and our certified results confirm where the values fall.
+
+**What nobody knew.** How far the search lands from the best. A local search cannot tell, and its authors never claimed to have found the best.
+
+**Where we are.** On their own matrix, their search scores 2 to 3.4 times the best on the four largest splits (lower is better), and finds the best on the six smaller ones. Their headline result, a leftover interaction of about 2.9 percent, holds either way. Not yet reviewed by a human expert.
+
+**Why it matters.** A certificate turns "our search found this" into "nothing better exists".
+
+**Magic-trick line.** A simple fact about odd-sized groups puts a floor under every possible pairing at once.
+
+**Ceiling line.** We tested one selection rule for one kind of qubit, and we measured their search, not their physics.
+
+<details>
+<summary><b>The longer story: credits, exact numbers and every miss</b></summary>
+
 **The question.** Can you build a lattice of qubits, the basic units of quantum information, out of nothing but a random list of energies? Cao, Friedrich, Girard, Loizeau and Singh (arXiv:2606.10004) showed a way: at each step, a fast search splits off the qubit that interacts least with everything else. We asked: how close does that search get to the best split under its own rule?
 
 **The analogy.** A school dance. With the qubit's energy fixed, a split pairs up the energy levels like students paired by a fixed height gap, and the score measures how far the pairs' gaps stray from that gap. There are far too many pairings to try them all, so we prove which is best. The key fact is Edmonds' (1965): any group with an odd number of students must send someone outside the group for a partner. Facts like that add up to a guaranteed floor under the score, a **certificate**; when our pairing reaches the floor, nothing better exists. Where the picture breaks: the students are energy levels, and the gap itself must be chosen too, with the same certified care.
@@ -27,6 +46,8 @@ Moki & Julio · 2026 · version 1.0.1
 **Magic-trick line.** A rule about odd-sized groups at a school dance, added up the right way, puts a floor under every possible pairing at once, and the published search turns out to sit 2 to 3.4 times above it on the four largest splits.
 
 **Ceiling line.** One selection rule, for the kind of qubit their code builds; their wave-packet, geometry and Pauli-field results were not tested, and the drumhead location is confirmed, not proved.
+
+</details>
 
 If you want to build on this, the short script under "Reproduce and reuse" finds the certified best split of the 256-level spectrum their notebook peeled at step 4 in about half a minute; swap in your own even-length list.
 
