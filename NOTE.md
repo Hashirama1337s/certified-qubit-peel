@@ -20,7 +20,7 @@ LP-dual certificate (Edmonds' odd-set inequalities, full pricing, certified boun
 against an independent integer-arithmetic implementation. Running the authors' published notebook unmodified on the matrix of their
 figures (randH_complex(2^11, seed = 3), their full grid, 15,001 fits), the first split has ratio 0.012477 against the certified
 optimum 0.0062026 (+101%), on a different Bessel peak (E_q 0.6179 versus 0.3196), and 18% above the certified best on its own peak.
-Over all ten splits of their run the certified optimum beats their split by 101% to 237% at the four largest sizes (d = 2048 to
+Over all ten splits of their run their split scores 101% to 237% above the certified optimum (lower is better) at the four largest sizes (d = 2048 to
 256) and coincides with it (within 0.01%) from d = 128 down.
 A line-for-line port at a reduced grid misses the optimum at every first split tested (d = 512: 5/5, +35% to +111%; d = 2048: 3/3,
 +63% to +148%). The certified optima lie within 1% of E_q = 2 pi/x_i (x_i zeros of J1), the first-pole condition of their
@@ -31,10 +31,10 @@ at d = 2048: 1.6-2.9% over the spectra tested; their matrix 2.88% with their not
 At each step their method splits one qubit off the spectrum. The paper defines the loss L = Tr(H_int^2) (their Eq. (12)) and,
 among its local minima, keeps the one with the smallest ratio Tr(H_int^2)/Tr(H_q^2) (their Sec. 2.2), with H_q = diag(E_q/2, -E_q/2)
 (their Eq. (10)). The search itself is in the published notebook: return_best_split freezes the qubit levels at (-q, +q) on a
-coarse grid q = EA_max s/N_steps, s = 1..5000, then on a fine grid of 10,001 points around the coarse winner, fits the remaining
+coarse grid q = EA_max s/N_steps, s = 1..5000, then on a fine grid of 10,001 points around the best coarse point, fits the remaining
 spectrum by BFGS at every point, and returns the best point of the fine grid. We report the ratio as Tr(H_int^2) over the full
 space divided by the 2 x 2 trace of their H_q (= E_q^2/2); the notebook's stored score is this ratio divided by d, which does
-not change which split wins. We ran the notebook at commit 4e354a71 (notebook sha256 e37b25bf...) unmodified, adding only
+not change which split is best. We ran the notebook at commit 4e354a71 (notebook sha256 e37b25bf...) unmodified, adding only
 wrappers that record inputs and fits. On identical inputs their code and our line-for-line port agree (E_q identical, ratio to
 5e-15).
 
@@ -54,7 +54,7 @@ agrees on 24 levels (E_q to 5e-15, ratio to 6.5e-12), and at d = 2048 agrees wit
 ratio to between 1.3e-12 and 3.5e-11 on three spectra including their matrix (agreement between solvers, not enumeration).
 
 ## 3. Results
-3.1 Their notebook on their matrix (prediction recorded before the fine scan): see abstract. Coarse winner index 1211 of 5000 (0-based, i.e. s = 1212);
+3.1 Their notebook on their matrix (prediction recorded before the fine scan): see abstract. Best coarse point: index 1211 of 5000 (0-based, i.e. s = 1212);
     neither the low index wrap nor the upper-edge IndexError occurs at the first split. Deeper levels (their notebook, all ten
     splits, 10.71 h; certified optimum computed on each level's own input, i.e. their rest spectrum): d = 1024 +237%,
     d = 512 +148%, d = 256 +115%, and d = 128 down to 4 within 0.01% (their search finds the certified optimum). At d = 1024
@@ -64,8 +64,8 @@ ratio to between 1.3e-12 and 3.5e-11 on three spectra including their matrix (ag
     +145, +148, +63% (seeds 11 and 12 pick the certified peak, yet the best of 401 of their fits placed within 2% of the certified qubit energy
     is still +110% and +133% above the certified optimum; seed 13 picks another peak because of its fits there).
 3.3 Code observations, measured: the returned gradient omits a chain-rule term (mismatch with finite differences 85-108% at 25/25
-    points); a fine-window index wraps when the coarse winner sits in the lowest scan_width of the grid (fired at the 512-level split
-    in 3/3 reduced-grid d = 2048 runs; at their full grid it never fires: coarse winners at 0-based indices 186 to 3436 of 5000 against a
+    points); a fine-window index wraps when the best coarse point sits in the lowest scan_width of the grid (fired at the 512-level split
+    in 3/3 reduced-grid d = 2048 runs; at their full grid it never fires: best coarse points at 0-based indices 186 to 3436 of 5000 against a
     window of 50, so 0/10 splits wrap and 0/10 reach the upper-edge IndexError on their matrix).
 3.4 Peak locations: all certified first-split optima within 1% of 2 pi/x_i (8 spectra plus their matrix: 0.23%).
 3.5 What survives and what was not tested: the leftover interaction of their own product construction is about 2-3% (their pipeline
@@ -91,7 +91,7 @@ internal notes are not part of this release.
   oracle (Section 2) is a building block for a certified search over whole peels. *Status:* open according to Cao et al.
   2026 (Sec. 4). *Ceiling:* a certified optimum of a whole-peel criterion for one spectrum.
 - **The Bessel peaks.** Section 3.4: all certified first-split optima lie within 1% of E_q = 2 pi/x_i (x_i zeros of J1),
-  the first-pole condition of their Eq. (43). A proof, the rule that selects the winning peak at a given d, and the scaling
+  the first-pole condition of their Eq. (43). A proof, the rule that selects the best peak at a given d, and the scaling
   of the optimum with d are not attempted here. *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1,
   Section 3, where the location is derived heuristically and checked numerically; our certified optima confirm it).
   *Ceiling:* an analytic account of the best single-qubit split of a large random spectrum.

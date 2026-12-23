@@ -28,7 +28,7 @@ abstract: >-
   perfect matching of the levels. We solve this exactly with an LP-dual certificate, validated against an exact blossom
   solver and an independent implementation. Running the authors' published notebook unmodified on the matrix of their
   figures, the first split has ratio 0.012477 against the certified optimum 0.0062026 (+101%), on a different Bessel
-  peak; over all ten splits the certified optimum beats their split by 101% to 237% at the four largest sizes and
+  peak; over all ten splits their split scores 101% to 237% above the certified optimum (lower is better) at the four largest sizes and
   coincides with it from d = 128 down. The certified optima lie within 1% of E_q = 2 pi/x_i (zeros of J1), the first-pole
   condition of their Eq. (43); their printed Eq. (47) states a gap twice as large. Their leftover-interaction figure
   survives (about 2-3% at d = 2048).

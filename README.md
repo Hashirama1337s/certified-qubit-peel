@@ -14,7 +14,7 @@ Moki & Julio · 2026 · version 1.0.1
 
 **The question.** Can you build a set of qubits out of nothing but a random list of energies? Cao, Friedrich, Girard, Loizeau and Singh showed a way: at each step, a fast search splits off the qubit that interacts least with everything else. How close does that search get to the best possible split?
 
-**The analogy.** Picture a school dance where students must pair up at a fixed height difference, and the score measures how far off the pairs are. There are far too many pairings to try. But any group with an odd number of students must send someone outside for a partner, and facts like that add up to a floor no pairing can beat.
+**The analogy.** Picture a school dance where students must pair up at a fixed height difference, and the score measures how far off the pairs are. There are far too many pairings to try. But any group with an odd number of students must send someone outside for a partner, and facts like that add up to a floor no pairing can go below.
 
 **The surprise.** At the first split, the best energy gaps sit within 1 percent of values that also describe how a round drumhead ripples. The original authors predicted this with a convincing argument, and our certified results confirm where the values fall.
 
@@ -37,7 +37,7 @@ Moki & Julio · 2026 · version 1.0.1
 
 **The surprise.** At the first split, the best gaps sit within 1 % of values set by the zeros of a Bessel function, numbers that also describe how a round drumhead ripples. The reason: a large random list of energies piles up in a semicircle, and a semicircle, broken into waves, gives that function. Location and reason are Cao et al.'s (Eqs. 41-43 and 47), derived heuristically (by a convincing argument, not a proof); our certified optima confirm the location.
 
-**What nobody knew.** How far their search lands from the best. It is a local method, **they never claimed a global optimum**, and a local search cannot tell how far it is from the best. The drumhead location is still unproved, and which peak wins for a given size is not known (open according to Cao et al.).
+**What nobody knew.** How far their search lands from the best. It is a local method, **they never claimed a global optimum**, and a local search cannot tell how far it is from the best. The drumhead location is still unproved, and which peak is best for a given size is not known (open according to Cao et al.).
 
 **Where we are.** On the matrix behind their paper, their unchanged notebook scores about twice the certified best on the first split, 2 to 3.4 times on the next three, and finds the best on the six smaller ones. Their headline result, a leftover interaction of about 2.9 %, holds either way. Our line-for-line copy of their search, run on other energy lists of the same kind, missed the best at every first split tested. Our certified solver was checked against an exact pairing solver and against a separate whole-number implementation written blind from the specification; at 16 levels it was checked against every possible pairing, but at 32 levels only against a restricted set, and at 2,048 levels the solvers agree with each other, which is agreement, not a full check. Predictions were written in our lab notebook before each run; those notes are not part of this release. Not peer reviewed; we measured their search, not their physics.
 
@@ -62,7 +62,7 @@ If you want to build on this, the short script under "Reproduce and reuse" finds
 - **Formulation.** With the qubit frozen, the optimum of their sorted-level loss is a minimum-weight perfect matching of
   the levels; their selection ratio over matchings is n - B²/A. We report the ratio as Tr(H_int²) over the full space
   divided by the 2 x 2 trace of their H_q (= E_q²/2); the notebook's stored score is this divided by d, which does not
-  change which split wins.
+  change which split is best.
 - **Certification.** LP-dual certificate over Edmonds' matching polytope (odd-set inequalities, full pricing, certified
   bound); branch-and-bound over delta for the hull vertices; Dinkelbach for the optimum. Validated against an exact
   blossom solver and against an independent integer-arithmetic implementation written blind from the specification.
@@ -73,7 +73,7 @@ If you want to build on this, the short script under "Reproduce and reuse" finds
 - **A line-for-line port at a reduced grid**, other spectra of their ensemble: misses the optimum at every first split
   tested (d = 512: 5/5, +35 % to +111 %; d = 2048: 3/3, +63 % to +148 %).
 - **Code observations, measured.** The returned gradient omits a chain-rule term (mismatch with finite differences
-  85-108 % at 25/25 points). A fine-window index wraps when the coarse winner sits in the lowest scan width of the grid;
+  85-108 % at 25/25 points). A fine-window index wraps when the best coarse point sits in the lowest scan width of the grid;
   at their full grid this never fires on their matrix (0/10 splits).
 - **What survives.** The leftover interaction of their product construction is about 2-3 % (their matrix: 2.88 % with
   their notebook, 2.90 % exact per step).
@@ -215,7 +215,7 @@ Questions this note leaves open, with pointers to the files that help someone st
 - **Why the best qubit energies sit at Bessel zeros.** Every certified first-split optimum we computed (8 spectra plus the
   authors' matrix) lies within 1 % of 2 pi / x_i, where x_i are the zeros of the Bessel function J1. The location is the
   authors' own: their pole-cancellation argument derives it heuristically and checks it numerically (Section 3, Eqs. 43
-  and 47); our certified optima confirm it. Nobody has proved it, and which peak wins for a given size is not known.
+  and 47); our certified optima confirm it. Nobody has proved it, and which peak is best for a given size is not known.
   *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1, Section 3: location derived heuristically there; a
   proof, the peak-selection rule and the scaling with size are open). *Start here:* the per-peak certified table
   `theory/results/d9/npy_seed3_d2048.json` and `theory/d9_spikes.py`, and Section 3.4 of [NOTE.md](NOTE.md). *Ceiling:* a
