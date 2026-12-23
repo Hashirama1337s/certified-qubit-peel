@@ -2,6 +2,8 @@
 
 **Re-running a published qubit-building search with its authors' own notebook: against proven best splits it scores 2 to 3.4 times the best on the four largest splits, finds the best on the six smaller ones, and its headline result holds.**
 
+![Checking a qubit search: We re-ran a published search against certified best answers. 6 of 10, splits matched the best; 4 were 2 to 3.4x off.](brand/header.svg)
+
 [![DOI 10.5281/zenodo.23293218](brand/doi.svg)](https://doi.org/10.5281/zenodo.23293218) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
 Moki & Julio · 2026 · version 1.0.1

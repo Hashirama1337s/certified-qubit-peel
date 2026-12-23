@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Checking a qubit search: We re-ran a published search against certified best answers. 6 of 10, splits matched the best; 4 were 2 to 3.4x off.">
+<title>Checking a qubit search: We re-ran a published search against certified best answers. 6 of 10, splits matched the best; 4 were 2 to 3.4x off.</title>
+<rect x="1" y="1" width="838" height="228" rx="16" fill="#1c2026" stroke="#39ff14" stroke-opacity="0.45"/>
+<rect x="1" y="22" width="5" height="186" rx="2.5" fill="#39ff14"/>
+<text x="36" y="42" font-size="13" font-weight="600" letter-spacing="0.8" fill="#39ff14">QUANTUM SYSTEMS</text>
+<text x="36" y="86" font-size="36" font-weight="700" fill="#e8edf2">Checking a qubit search</text>
+<text x="36" y="119" font-size="18" fill="#c9d1d9">We re-ran a published search against</text>
+<text x="36" y="143" font-size="18" fill="#c9d1d9">certified best answers.</text>
+<text x="36" y="185" font-size="30" font-weight="700" fill="#39ff14">6 of 10</text>
+<text x="36" y="209" font-size="14.5" fill="#9aa4ae">splits matched the best; 4 were 2 to 3.4x off</text>
+<g transform="translate(596 22) scale(2)"><rect x="12" y="58" width="10" height="26" fill="#39ff14" stroke="#39ff14" stroke-width="1.8"/><rect x="28" y="52" width="10" height="32" fill="#39ff14" stroke="#39ff14" stroke-width="1.8"/><rect x="44" y="46" width="10" height="38" fill="#39ff14" stroke="#39ff14" stroke-width="1.8"/><rect x="60" y="28" width="10" height="56" fill="#1c2026" stroke="#c9d1d9" stroke-width="1.8"/><rect x="76" y="12" width="10" height="72" fill="#1c2026" stroke="#c9d1d9" stroke-width="1.8"/><path d="M8 84 H94" fill="none" stroke="#9aa4ae" stroke-width="1.6" /></g>
+</svg>
