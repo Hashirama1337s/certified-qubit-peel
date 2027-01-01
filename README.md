@@ -209,7 +209,8 @@ Questions this note leaves open, with pointers to the files that help someone st
   certified best choice at each step does not consistently leave less interaction at the end, so the best step-by-step
   path and the best overall split can differ. Cao and co-authors name a "global loss function" that judges the whole
   decomposition at once as an open point. *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1, Section 4,
-  "Loss function"). *Start here:* `exact_cao_split` in `theory/d8_exact.py`, which returns the certified pairing and the
+  "Loss function"; no later answer found in our search of 1 January 2027). *Start here:* `exact_cao_split` in
+  `theory/d8_exact.py`, which returns the certified pairing and the
   spectrum handed to the next step, and the per-level results in `theory/results/d8/nbrun/`. *Ceiling:* a certified best
   decomposition of one spectrum into qubits under a whole-stack score, to compare with the step-by-step answer.
 - **Why the best qubit energies sit at Bessel zeros.** Every certified first-split optimum we computed (8 spectra plus the
@@ -217,14 +218,16 @@ Questions this note leaves open, with pointers to the files that help someone st
   authors' own: their pole-cancellation argument derives it heuristically and checks it numerically (Section 3, Eqs. 43
   and 47); our certified optima confirm it. Nobody has proved it, and which peak is best for a given size is not known.
   *Status:* open according to Cao et al. 2026 (arXiv:2606.10004v1, Section 3: location derived heuristically there; a
-  proof, the peak-selection rule and the scaling with size are open). *Start here:* the per-peak certified table
+  proof, the peak-selection rule and the scaling with size are open; no later answer found in our search of 1 January
+  2027). *Start here:* the per-peak certified table
   `theory/results/d9/npy_seed3_d2048.json` and `theory/d9_spikes.py`, and Section 3.4 of [NOTE.md](NOTE.md). *Ceiling:* a
   proof of where the best single qubit sits in a large random spectrum, and how its quality changes with size.
 - **How many nearly independent qubits can one spectrum give.** Loizeau and Sels ask "Is it possible to partition a system
   forever?" and argue that a spectrum whose density is not exactly Gaussian gives only a finite number of elementary parts.
   The certified split lets anyone follow one spectrum step by step and see where the leftover interaction stops being small,
   with a proof at each step that no better split exists under the rule. *Status:* open according to Loizeau and Sels 2024
-  (arXiv:2409.01391v2, Section 5, where it is posed as a question and answered by an argument, not a proof). *Start here:*
+  (arXiv:2409.01391v2, Section 5, where it is posed as a question and answered by an argument, not a proof; no later
+  count found in our search of 1 January 2027). *Start here:*
   `theory/d8_exact_on.py PEEL` (the certified peel of the authors' matrix, about 1.5 h) and the reuse example above, which
   returns the spectrum for the next step. *Ceiling:* a certified count of clean qubits for a given spectrum under this rule,
   a concrete number to set against their argument.
