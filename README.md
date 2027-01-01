@@ -2,7 +2,9 @@
 
 **Re-running a published qubit-building search with its authors' own notebook: against proven best splits it scores 2 to 3.4 times the best on the four largest splits, finds the best on the six smaller ones, and its headline result holds.**
 
-![Checking a qubit search: We re-ran a published search against certified best answers. 6 of 10, splits matched the best; 4 were 2 to 3.4x off.](brand/header.svg)
+<p align="center"><a href="https://hashirama1337s.github.io/projects/certified-qubit-peel/"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/plate-dark.svg"><img src="brand/plate-light.svg" width="100%" alt="A blue landscape of tall arches and sharp valleys. A red ball rests in the third valley from the right, and yellow discs lie at or below the valley floors; the largest is buried deep under the sixth valley"></picture></a></p>
+
+<p align="center"><b>Is this the deepest valley?</b> The picture is drawn from this project's own numbers or equations. <a href="https://hashirama1337s.github.io/projects/certified-qubit-peel/">Open it and move it yourself</a>.</p>
 
 [![DOI 10.5281/zenodo.23293218](brand/doi.svg)](https://doi.org/10.5281/zenodo.23293218) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
